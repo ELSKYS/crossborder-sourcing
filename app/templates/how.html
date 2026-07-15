@@ -4,47 +4,77 @@
 {% block content %}
 <div class="container page-header">
   <h1>服务流程</h1>
-  <p>从提交需求到收货，每一步都可追踪。</p>
+  <p>从需求到交付，每一步可追踪。你在海外决策，我们在中国执行。</p>
 </div>
 <div class="container" style="padding-bottom:3rem;">
-  <div class="grid-3">
-    <div class="card">
-      <div class="icon-dot">1</div>
-      <h3>提交需求</h3>
-      <p>填写商品信息、数量、预算与收货地。提交后获得订单号。</p>
+  <div class="process-timeline">
+    <div class="process-step">
+      <div class="process-num">01</div>
+      <div>
+        <h3>提交需求</h3>
+        <p>填写公司信息、产品品类、目标数量、希望服务（验厂/视频/打样等）、意向城市与时间窗口。</p>
+      </div>
     </div>
-    <div class="card">
-      <div class="icon-dot">2</div>
-      <h3>审核与找货</h3>
-      <p>团队确认需求可行性，在可靠渠道寻源并核对规格。</p>
+    <div class="process-step">
+      <div class="process-num">02</div>
+      <div>
+        <h3>需求沟通</h3>
+        <p>电话/微信/WhatsApp 对齐检查清单、视频要求、是否已有目标工厂。确认可承接范围。</p>
+      </div>
     </div>
-    <div class="card">
-      <div class="icon-dot">3</div>
-      <h3>出具报价</h3>
-      <p>商品价、运费、服务费分项展示。你可在「查询进度」中查看。</p>
+    <div class="process-step">
+      <div class="process-num">03</div>
+      <div>
+        <h3>方案与报价</h3>
+        <p>输出服务方案：天数、城市、人员、交付物与费用分项（服务费 / 差旅 / 拍摄 / 物流等）。你确认后再执行。</p>
+      </div>
     </div>
-    <div class="card">
-      <div class="icon-dot">4</div>
-      <h3>确认采购</h3>
-      <p>你确认报价后，我们下单采购，并更新订单状态。</p>
+    <div class="process-step">
+      <div class="process-num">04</div>
+      <div>
+        <h3>寻源与约厂</h3>
+        <p>匹配或联系供应商，预约进厂时间；需要时先做远程资料筛查，减少无效奔波。</p>
+      </div>
     </div>
-    <div class="card">
-      <div class="icon-dot">5</div>
-      <h3>发货物流</h3>
-      <p>根据目的地选择物流方式，状态更新为已发货。</p>
+    <div class="process-step">
+      <div class="process-num">05</div>
+      <div>
+        <h3>实地考察 / 拍摄</h3>
+        <p>进厂按清单检查，拍照录像或实时连线；同步记录风险点与谈判要点。</p>
+      </div>
     </div>
-    <div class="card">
-      <div class="icon-dot">6</div>
-      <h3>完成签收</h3>
-      <p>签收后订单完成。如有问题可联系客服处理售后。</p>
+    <div class="process-step">
+      <div class="process-num">06</div>
+      <div>
+        <h3>报告与交付</h3>
+        <p>整理报告、视频链接、报价对比；你远程决策是否合作、是否打样或下大货。</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="process-num">07</div>
+      <div>
+        <h3>可选：采购跟单</h3>
+        <p>确认后可继续代采、质检、出货与物流协助，直到样品或货物发出。</p>
+      </div>
     </div>
   </div>
-  <div class="cta-band" style="margin-top:2rem;">
+
+  <div class="form-card" style="margin-top:2rem;">
+    <h3 style="margin-top:0;">进度状态说明（客户可查）</h3>
+    <div class="status-legend">
+      {% for s in all_statuses %}
+      <span class="badge badge-{{ s }}">{{ status_labels.get(s, s) }}</span>
+      {% endfor %}
+    </div>
+    <p class="muted" style="margin:1rem 0 0;">提交后你会得到需求编号，用「编号 + 电话」在查询页跟踪。</p>
+  </div>
+
+  <div class="cta-band" style="margin-top:1.5rem;">
     <div>
       <h2>准备好了？</h2>
-      <p>现在就可以提交第一条需求。</p>
+      <p>先提交需求，我们评估后联系你。</p>
     </div>
-    <a class="btn btn-primary" href="/submit">提交需求</a>
+    <a class="btn btn-primary" href="/submit">提交采购 / 考察需求</a>
   </div>
 </div>
 {% endblock %}

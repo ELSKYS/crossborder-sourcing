@@ -9,7 +9,8 @@ from fastapi.templating import Jinja2Templates
 from app.auth import ensure_admin_exists
 from app.config import get_settings
 from app.database import Base, SessionLocal, engine
-from app.models import STATUS_LABELS, OrderStatus
+from app.db_migrate import ensure_schema
+from app.models import SERVICE_LABELS, SERVICE_OPTIONS, STATUS_LABELS, OrderStatus
 from app.routers import admin, public
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -19,6 +20,7 @@ settings = get_settings()
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     Base.metadata.create_all(bind=engine)
+    ensure_schema(engine)
     db = SessionLocal()
     try:
         ensure_admin_exists(db)
@@ -38,8 +40,9 @@ templates.env.globals["contact_whatsapp"] = settings.contact_whatsapp
 templates.env.globals["contact_wechat"] = settings.contact_wechat
 templates.env.globals["status_labels"] = {s.value: label for s, label in STATUS_LABELS.items()}
 templates.env.globals["all_statuses"] = [s.value for s in OrderStatus]
+templates.env.globals["service_options"] = SERVICE_OPTIONS
+templates.env.globals["service_labels"] = SERVICE_LABELS
 
-# share templates with routers
 public.templates = templates
 admin.templates = templates
 

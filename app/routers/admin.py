@@ -96,6 +96,7 @@ async def dashboard(
                 DemandOrder.customer_name.ilike(like),
                 DemandOrder.customer_phone.ilike(like),
                 DemandOrder.product_name.ilike(like),
+                DemandOrder.company_name.ilike(like),
             )
         )
     orders = query.order_by(DemandOrder.created_at.desc()).limit(200).all()
@@ -153,6 +154,7 @@ async def update_status(
     status: str = Form(...),
     note: str = Form(""),
     admin_notes: str = Form(""),
+    deliverable_links: str = Form(""),
     db: Session = Depends(get_db),
 ):
     admin = get_current_admin(request, db)
@@ -182,6 +184,7 @@ async def update_status(
 
     if admin_notes is not None:
         order.admin_notes = admin_notes.strip() or None
+    order.deliverable_links = deliverable_links.strip() or None
 
     db.commit()
     return RedirectResponse(url=f"/admin/orders/{order_id}?msg=状态已更新", status_code=303)
@@ -195,7 +198,7 @@ async def add_quote(
     shipping_fee: float = Form(0),
     service_fee: float = Form(0),
     other_fee: float = Form(0),
-    currency: str = Form("CNY"),
+    currency: str = Form("USD"),
     estimated_days: str = Form(""),
     supplier_info: str = Form(""),
     details: str = Form(""),
@@ -220,7 +223,7 @@ async def add_quote(
         shipping_fee=shipping_fee or 0,
         service_fee=service_fee or 0,
         other_fee=other_fee or 0,
-        currency=currency or "CNY",
+        currency=currency or "USD",
         estimated_days=estimated_days.strip() or None,
         supplier_info=supplier_info.strip() or None,
         details=details.strip() or None,

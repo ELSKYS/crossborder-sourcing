@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{% block title %}{{ site_name }}{% endblock %}</title>
-  <meta name="description" content="{{ site_tagline }} — 跨境找货、代购报价、一站式需求提交" />
+  <meta name="description" content="{{ site_tagline }} — 面向海外企业的中国采购陪跑：实地验厂、视频拍摄、寻源议价、样品与跟单，帮你省下飞来中国的机票与时间。" />
   <link rel="stylesheet" href="/static/css/style.css" />
   {% block head %}{% endblock %}
 </head>
@@ -12,14 +12,16 @@
   <header class="nav">
     <div class="container nav-inner">
       <a class="brand" href="/">
-        <span class="brand-mark">跨</span>
+        <span class="brand-mark">采</span>
         <span>{{ site_name }}</span>
       </a>
       <nav class="nav-links">
+        <a class="hide-sm" href="/services">服务能力</a>
         <a class="hide-sm" href="/how-it-works">服务流程</a>
+        <a class="hide-sm" href="/about">关于我们</a>
         <a class="hide-sm" href="/track">查询进度</a>
         <a class="btn btn-ghost btn-sm" href="/admin">管理后台</a>
-        <a class="btn btn-primary btn-sm" href="/submit">提交需求</a>
+        <a class="btn btn-primary btn-sm" href="/submit">提交采购需求</a>
       </nav>
     </div>
   </header>
@@ -29,15 +31,25 @@
   </main>
 
   <footer>
-    <div class="container footer-inner">
+    <div class="container footer-grid">
       <div>
         <strong>{{ site_name }}</strong>
-        <div>{{ site_tagline }}</div>
+        <div class="muted">{{ site_tagline }}</div>
+        <p class="footer-blurb">我们是你在中国的采购与考察团队：帮海外企业寻源、验厂、拍摄、议价、打样与跟单，用本地执行力换你机票与时间。</p>
       </div>
       <div>
+        <div class="footer-title">服务</div>
+        <a href="/services">服务能力</a><br />
+        <a href="/how-it-works">服务流程</a><br />
+        <a href="/submit">提交需求</a><br />
+        <a href="/track">查询进度</a>
+      </div>
+      <div>
+        <div class="footer-title">联系</div>
         {% if contact_email %}<div>邮箱：{{ contact_email }}</div>{% endif %}
         {% if contact_wechat %}<div>微信：{{ contact_wechat }}</div>{% endif %}
         {% if contact_whatsapp %}<div>WhatsApp：{{ contact_whatsapp }}</div>{% endif %}
+        <div class="muted" style="margin-top:0.5rem;">支持中文 / English 沟通</div>
       </div>
     </div>
   </footer>

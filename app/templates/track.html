@@ -3,8 +3,8 @@
 
 {% block content %}
 <div class="container page-header">
-  <h1>查询订单进度</h1>
-  <p>请输入提交成功时的订单号，以及下单时填写的手机号。</p>
+  <h1>查询需求进度</h1>
+  <p>输入提交成功时的需求编号，以及当时填写的联系电话。</p>
 </div>
 
 <div class="container">
@@ -14,11 +14,11 @@
     {% endif %}
     <div class="form-grid" style="grid-template-columns:1fr;">
       <div class="form-group">
-        <label>订单号 <span class="req">*</span></label>
-        <input name="order_no" required value="{{ query.order_no or '' }}" placeholder="例如 CB-20260716-A3K9" style="text-transform:uppercase;" />
+        <label>需求编号 <span class="req">*</span></label>
+        <input name="order_no" required value="{{ query.order_no or '' }}" placeholder="例如 CS-20260716-A3K9" style="text-transform:uppercase;" />
       </div>
       <div class="form-group">
-        <label>手机号 <span class="req">*</span></label>
+        <label>联系电话 <span class="req">*</span></label>
         <input name="customer_phone" required value="{{ query.customer_phone or '' }}" />
       </div>
     </div>
@@ -34,29 +34,42 @@
         <h2 style="margin:0;font-size:1.2rem;">{{ order.order_no }}</h2>
         <span class="badge badge-{{ order.status.value }}">{{ status_labels.get(order.status.value, order.status.value) }}</span>
       </div>
-      <div class="kv"><div class="k">商品</div><div class="v">{{ order.product_name }}</div></div>
-      <div class="kv"><div class="k">数量</div><div class="v">{{ order.quantity }}</div></div>
-      {% if order.product_brand %}<div class="kv"><div class="k">品牌</div><div class="v">{{ order.product_brand }}</div></div>{% endif %}
-      {% if order.product_link %}<div class="kv"><div class="k">链接</div><div class="v"><a href="{{ order.product_link }}" target="_blank" rel="noopener">打开链接</a></div></div>{% endif %}
-      {% if order.product_specs %}<div class="kv"><div class="k">规格</div><div class="v">{{ order.product_specs }}</div></div>{% endif %}
-      <div class="kv"><div class="k">收货地</div><div class="v">{{ order.destination_country }}{% if order.destination_city %} · {{ order.destination_city }}{% endif %}</div></div>
+      {% if order.company_name %}<div class="kv"><div class="k">公司</div><div class="v">{{ order.company_name }}</div></div>{% endif %}
+      <div class="kv"><div class="k">联系人</div><div class="v">{{ order.customer_name }}{% if order.job_title %} · {{ order.job_title }}{% endif %}</div></div>
+      <div class="kv"><div class="k">产品 / 品类</div><div class="v">{{ order.product_name }}</div></div>
+      {% if order.product_category %}<div class="kv"><div class="k">分类</div><div class="v">{{ order.product_category }}</div></div>{% endif %}
+      <div class="kv"><div class="k">预估数量</div><div class="v">{{ order.quantity }}{% if order.moq_note %}（{{ order.moq_note }}）{% endif %}</div></div>
+      {% if order.service_labels() %}
+      <div class="kv"><div class="k">所需服务</div><div class="v">{{ order.service_labels()|join('、') }}</div></div>
+      {% endif %}
+      {% if order.preferred_cities %}<div class="kv"><div class="k">意向城市</div><div class="v">{{ order.preferred_cities }}</div></div>{% endif %}
+      {% if order.timeline %}<div class="kv"><div class="k">时间窗口</div><div class="v">{{ order.timeline }}</div></div>{% endif %}
+      {% if order.visit_requirements %}<div class="kv"><div class="k">验厂重点</div><div class="v">{{ order.visit_requirements }}</div></div>{% endif %}
+      {% if order.video_requirements %}<div class="kv"><div class="k">视频要求</div><div class="v">{{ order.video_requirements }}</div></div>{% endif %}
       <div class="kv"><div class="k">提交时间</div><div class="v">{{ order.created_at.strftime('%Y-%m-%d %H:%M') if order.created_at else '-' }}</div></div>
+
+      {% if order.deliverable_links %}
+      <div class="alert alert-success" style="margin-top:1rem;">
+        <strong>交付材料</strong>
+        <div style="margin-top:0.4rem;white-space:pre-wrap;">{{ order.deliverable_links }}</div>
+      </div>
+      {% endif %}
     </div>
 
     <div>
       {% if active_quote %}
       <div class="quote-box" style="margin-bottom:1rem;">
-        <div style="color:var(--muted);font-size:0.9rem;">当前报价（{{ active_quote.currency }}）</div>
+        <div style="color:var(--muted);font-size:0.9rem;">服务方案报价（{{ active_quote.currency }}）</div>
         <div class="quote-total">{{ '%.2f'|format(active_quote.total) }}</div>
-        <div class="kv"><div class="k">商品价</div><div class="v">{{ '%.2f'|format(active_quote.product_price) }}</div></div>
-        <div class="kv"><div class="k">运费</div><div class="v">{{ '%.2f'|format(active_quote.shipping_fee) }}</div></div>
+        <div class="kv"><div class="k">货物/样品成本预估</div><div class="v">{{ '%.2f'|format(active_quote.product_price) }}</div></div>
+        <div class="kv"><div class="k">物流预估</div><div class="v">{{ '%.2f'|format(active_quote.shipping_fee) }}</div></div>
         <div class="kv"><div class="k">服务费</div><div class="v">{{ '%.2f'|format(active_quote.service_fee) }}</div></div>
-        <div class="kv"><div class="k">其他费用</div><div class="v">{{ '%.2f'|format(active_quote.other_fee) }}</div></div>
-        {% if active_quote.estimated_days %}<div class="kv"><div class="k">预计时效</div><div class="v">{{ active_quote.estimated_days }}</div></div>{% endif %}
-        {% if active_quote.details %}<div class="kv"><div class="k">说明</div><div class="v">{{ active_quote.details }}</div></div>{% endif %}
+        <div class="kv"><div class="k">差旅 / 拍摄 / 其他</div><div class="v">{{ '%.2f'|format(active_quote.other_fee) }}</div></div>
+        {% if active_quote.estimated_days %}<div class="kv"><div class="k">预计周期</div><div class="v">{{ active_quote.estimated_days }}</div></div>{% endif %}
+        {% if active_quote.details %}<div class="kv"><div class="k">方案说明</div><div class="v">{{ active_quote.details }}</div></div>{% endif %}
       </div>
       {% else %}
-      <div class="alert alert-info">暂无报价，我们仍在处理您的需求。</div>
+      <div class="alert alert-info">暂无正式报价，我们可能仍在沟通需求或评估方案。</div>
       {% endif %}
 
       <div class="form-card">

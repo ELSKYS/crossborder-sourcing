@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}关于我们 — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="container page-header">
+  <h1>关于 {{ site_name }}</h1>
+  <p>我们不是 C 端代购平台，而是<strong>海外企业在中国的采购与实地执行搭档</strong>。</p>
+</div>
+
+<div class="container" style="padding-bottom:3rem;">
+  <div class="grid-2">
+    <div class="form-card">
+      <h2 style="margin-top:0;">为什么存在</h2>
+      <p class="muted">很多海外买家最大的成本不是货款，而是：</p>
+      <ul class="check-list">
+        <li>飞中国的机票、签证、酒店与内部差旅审批</li>
+        <li>语言与信息差：工厂说的和看到的可能不一致</li>
+        <li>时间窗口：产线排期、展会、旺季很难多次往返</li>
+      </ul>
+      <p>我们把「人在现场」这件事标准化成可下单的服务：你提需求，我们执行并交付决策材料。</p>
+    </div>
+    <div class="form-card">
+      <h2 style="margin-top:0;">我们如何工作</h2>
+      <ul class="check-list">
+        <li><strong>先对齐范围</strong>：考察几天、几家厂、要不要视频/样品</li>
+        <li><strong>先报价后执行</strong>：费用分项透明，确认再进厂</li>
+        <li><strong>可追踪</strong>：需求编号全程可查状态</li>
+        <li><strong>可延续</strong>：从一次验厂延展到长期采购跟单</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="form-card" style="margin-top:1.5rem;">
+    <h2 style="margin-top:0;">常见合作城市 / 产业带（示例）</h2>
+    <div class="tag-cloud">
+      <span>广州</span><span>深圳</span><span>东莞</span><span>佛山</span>
+      <span>义乌</span><span>宁波</span><span>上海</span><span>苏州</span>
+      <span>杭州</span><span>厦门</span><span>青岛</span><span>其他按需</span>
+    </div>
+    <p class="muted" style="margin-bottom:0;">具体可执行区域以沟通后确认为准。</p>
+  </div>
+
+  <div class="cta-band" style="margin-top:1.5rem;">
+    <div>
+      <h2>想聊聊你的项目？</h2>
+      <p>提交需求或直接通过页脚联系方式找到我们。</p>
+    </div>
+    <a class="btn btn-primary" href="/submit">提交需求</a>
+  </div>
+</div>
+{% endblock %}
