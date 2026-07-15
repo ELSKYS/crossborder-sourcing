@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="{{ html_lang }}" dir="{{ html_dir }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{% block title %}{{ site_name }}{% endblock %}</title>
-  <meta name="description" content="{{ site_tagline }} — 面向海外企业的中国采购陪跑：实地验厂、视频拍摄、寻源议价、样品与跟单，帮你省下飞来中国的机票与时间。" />
+  <meta name="description" content="{{ t('meta.description') }}" />
   <link rel="stylesheet" href="/static/css/style.css" />
   {% block head %}{% endblock %}
 </head>
@@ -16,12 +16,20 @@
         <span>{{ site_name }}</span>
       </a>
       <nav class="nav-links">
-        <a class="hide-sm" href="/services">服务能力</a>
-        <a class="hide-sm" href="/how-it-works">服务流程</a>
-        <a class="hide-sm" href="/about">关于我们</a>
-        <a class="hide-sm" href="/track">查询进度</a>
-        <a class="btn btn-ghost btn-sm" href="/admin">管理后台</a>
-        <a class="btn btn-primary btn-sm" href="/submit">提交采购需求</a>
+        <a class="hide-sm" href="/services">{{ t('nav.services') }}</a>
+        <a class="hide-sm" href="/how-it-works">{{ t('nav.how') }}</a>
+        <a class="hide-sm" href="/about">{{ t('nav.about') }}</a>
+        <a class="hide-sm" href="/track">{{ t('nav.track') }}</a>
+        <form class="lang-switch" action="/set-lang" method="get" title="{{ t('nav.language') }}">
+          <input type="hidden" name="next" value="{{ request.url.path }}" />
+          <select name="lang" onchange="this.form.submit()" aria-label="{{ t('nav.language') }}">
+            {% for L in languages %}
+            <option value="{{ L.code }}" {% if L.code == lang %}selected{% endif %}>{{ L.native }}</option>
+            {% endfor %}
+          </select>
+        </form>
+        <a class="btn btn-ghost btn-sm" href="/admin">{{ t('nav.admin') }}</a>
+        <a class="btn btn-primary btn-sm" href="/submit">{{ t('nav.submit') }}</a>
       </nav>
     </div>
   </header>
@@ -35,21 +43,21 @@
       <div>
         <strong>{{ site_name }}</strong>
         <div class="muted">{{ site_tagline }}</div>
-        <p class="footer-blurb">我们是你在中国的采购与考察团队：帮海外企业寻源、验厂、拍摄、议价、打样与跟单，用本地执行力换你机票与时间。</p>
+        <p class="footer-blurb">{{ t('footer.blurb') }}</p>
       </div>
       <div>
-        <div class="footer-title">服务</div>
-        <a href="/services">服务能力</a><br />
-        <a href="/how-it-works">服务流程</a><br />
-        <a href="/submit">提交需求</a><br />
-        <a href="/track">查询进度</a>
+        <div class="footer-title">{{ t('footer.services') }}</div>
+        <a href="/services">{{ t('footer.link_services') }}</a><br />
+        <a href="/how-it-works">{{ t('footer.link_how') }}</a><br />
+        <a href="/submit">{{ t('footer.link_submit') }}</a><br />
+        <a href="/track">{{ t('footer.link_track') }}</a>
       </div>
       <div>
-        <div class="footer-title">联系</div>
-        {% if contact_email %}<div>邮箱：{{ contact_email }}</div>{% endif %}
-        {% if contact_wechat %}<div>微信：{{ contact_wechat }}</div>{% endif %}
-        {% if contact_whatsapp %}<div>WhatsApp：{{ contact_whatsapp }}</div>{% endif %}
-        <div class="muted" style="margin-top:0.5rem;">支持中文 / English 沟通</div>
+        <div class="footer-title">{{ t('footer.contact') }}</div>
+        {% if contact_email %}<div>{{ t('footer.email') }}：{{ contact_email }}</div>{% endif %}
+        {% if contact_wechat %}<div>{{ t('footer.wechat') }}：{{ contact_wechat }}</div>{% endif %}
+        {% if contact_whatsapp %}<div>{{ t('footer.whatsapp') }}：{{ contact_whatsapp }}</div>{% endif %}
+        <div class="muted" style="margin-top:0.5rem;">{{ t('footer.lang_support') }}</div>
       </div>
     </div>
   </footer>

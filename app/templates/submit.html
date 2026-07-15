@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}提交采购/考察需求 — {{ site_name }}{% endblock %}
+{% block title %}{{ t('submit.title') }} — {{ site_name }}{% endblock %}
 
 {% block content %}
 <div class="container page-header">
-  <h1>提交采购 / 考察需求</h1>
-  <p>面向企业客户。信息越完整，方案与报价越准确。提交后生成需求编号，可随时查询进度。</p>
+  <h1>{{ t('submit.title') }}</h1>
+  <p>{{ t('submit.lead') }}</p>
 </div>
 
 <div class="container">
@@ -13,57 +13,56 @@
     <div class="alert alert-error">{{ error }}</div>
     {% endif %}
 
-    <h3 style="margin-top:0">1. 公司与联系人</h3>
+    <h3 style="margin-top:0">{{ t('submit.sec1') }}</h3>
     <div class="form-grid">
       <div class="form-group">
-        <label>公司名称</label>
+        <label>{{ t('submit.company') }}</label>
         <input name="company_name" maxlength="200" value="{{ form.company_name or '' }}" placeholder="Your Company Ltd." />
       </div>
       <div class="form-group">
-        <label>联系人姓名 <span class="req">*</span></label>
+        <label>{{ t('submit.contact_name') }} <span class="req">{{ t('req') }}</span></label>
         <input name="customer_name" required maxlength="100" value="{{ form.customer_name or '' }}" />
       </div>
       <div class="form-group">
-        <label>职位</label>
-        <input name="job_title" maxlength="100" value="{{ form.job_title or '' }}" placeholder="采购经理 / Founder" />
+        <label>{{ t('submit.job') }}</label>
+        <input name="job_title" maxlength="100" value="{{ form.job_title or '' }}" />
       </div>
       <div class="form-group">
-        <label>联系电话 / 手机 <span class="req">*</span></label>
-        <input name="customer_phone" required maxlength="40" value="{{ form.customer_phone or '' }}" placeholder="用于查询进度" />
+        <label>{{ t('submit.phone') }} <span class="req">{{ t('req') }}</span></label>
+        <input name="customer_phone" required maxlength="40" value="{{ form.customer_phone or '' }}" placeholder="{{ t('submit.phone_hint') }}" />
       </div>
       <div class="form-group">
-        <label>公司所在国家</label>
-        <input name="company_country" maxlength="100" value="{{ form.company_country or '' }}" placeholder="例如 USA / 德国 / 新加坡" />
+        <label>{{ t('submit.country') }}</label>
+        <input name="company_country" maxlength="100" value="{{ form.company_country or '' }}" />
       </div>
       <div class="form-group">
-        <label>城市</label>
+        <label>{{ t('submit.city') }}</label>
         <input name="company_city" maxlength="100" value="{{ form.company_city or '' }}" />
       </div>
       <div class="form-group">
-        <label>邮箱</label>
+        <label>{{ t('submit.email') }}</label>
         <input name="customer_email" type="email" maxlength="200" value="{{ form.customer_email or '' }}" />
       </div>
       <div class="form-group">
-        <label>微信</label>
+        <label>{{ t('submit.wechat') }}</label>
         <input name="customer_wechat" maxlength="100" value="{{ form.customer_wechat or '' }}" />
       </div>
       <div class="form-group">
-        <label>WhatsApp</label>
+        <label>{{ t('submit.whatsapp') }}</label>
         <input name="customer_whatsapp" maxlength="40" value="{{ form.customer_whatsapp or '' }}" />
       </div>
       <div class="form-group">
-        <label>沟通语言</label>
+        <label>{{ t('submit.language') }}</label>
         <select name="language">
-          {% set lang = form.language or '中文/English' %}
-          <option value="中文/English" {% if lang == '中文/English' %}selected{% endif %}>中文 / English</option>
-          <option value="中文" {% if lang == '中文' %}selected{% endif %}>中文</option>
-          <option value="English" {% if lang == 'English' %}selected{% endif %}>English</option>
+          {% for L in languages %}
+          <option value="{{ L.code }}" {% if (form.language or lang) == L.code %}selected{% endif %}>{{ L.native }}</option>
+          {% endfor %}
         </select>
       </div>
     </div>
 
-    <h3 style="margin-top:1.75rem">2. 需要哪些服务 <span class="req">*</span></h3>
-    <p class="hint" style="margin-top:-0.4rem;">可多选。不确定也没关系，我们会再沟通确认。</p>
+    <h3 style="margin-top:1.75rem">{{ t('submit.sec2') }} <span class="req">{{ t('req') }}</span></h3>
+    <p class="hint" style="margin-top:-0.4rem;">{{ t('submit.sec2_hint') }}</p>
     <div class="checkbox-grid">
       {% for code, label in service_options %}
       <label class="check-item">
@@ -74,49 +73,47 @@
       {% endfor %}
     </div>
 
-    <h3 style="margin-top:1.75rem">3. 产品与采购信息</h3>
+    <h3 style="margin-top:1.75rem">{{ t('submit.sec3') }}</h3>
     <div class="form-grid">
       <div class="form-group full">
-        <label>产品 / 品类名称 <span class="req">*</span></label>
+        <label>{{ t('submit.product') }} <span class="req">{{ t('req') }}</span></label>
         <input name="product_name" required maxlength="300" value="{{ form.product_name or '' }}"
-          placeholder="例如：不锈钢保温杯、LED 灯具、宠物用品 OEM" />
+          placeholder="{{ t('submit.product_ph') }}" />
       </div>
       <div class="form-group">
-        <label>品类</label>
-        <input name="product_category" maxlength="100" value="{{ form.product_category or '' }}"
-          placeholder="家居 / 电子 / 服饰 / 美妆…" />
+        <label>{{ t('submit.category') }}</label>
+        <input name="product_category" maxlength="100" value="{{ form.product_category or '' }}" />
       </div>
       <div class="form-group">
-        <label>目标销售市场</label>
-        <input name="target_market" maxlength="200" value="{{ form.target_market or '' }}"
-          placeholder="欧美 / 中东 / 东南亚…" />
+        <label>{{ t('submit.market') }}</label>
+        <input name="target_market" maxlength="200" value="{{ form.target_market or '' }}" />
       </div>
       <div class="form-group full">
-        <label>参考链接（1688 / 官网 / 竞品）</label>
+        <label>{{ t('submit.link') }}</label>
         <input name="product_link" maxlength="1000" value="{{ form.product_link or '' }}" />
       </div>
       <div class="form-group">
-        <label>品牌 / OEM 要求</label>
-        <input name="product_brand" maxlength="200" value="{{ form.product_brand or '' }}" placeholder="贴牌 / 白牌 / 指定品牌" />
+        <label>{{ t('submit.brand') }}</label>
+        <input name="product_brand" maxlength="200" value="{{ form.product_brand or '' }}" />
       </div>
       <div class="form-group">
-        <label>预估采购数量</label>
+        <label>{{ t('submit.qty') }}</label>
         <input name="quantity" type="number" min="1" max="9999999" value="{{ form.quantity or 1000 }}" />
       </div>
       <div class="form-group">
-        <label>MOQ 期望</label>
-        <input name="moq_note" maxlength="200" value="{{ form.moq_note or '' }}" placeholder="例如希望 MOQ ≤ 500" />
+        <label>{{ t('submit.moq') }}</label>
+        <input name="moq_note" maxlength="200" value="{{ form.moq_note or '' }}" />
       </div>
       <div class="form-group">
-        <label>目标单价</label>
-        <input name="target_unit_price" maxlength="100" value="{{ form.target_unit_price or '' }}" placeholder="FOB $x.xx" />
+        <label>{{ t('submit.unit_price') }}</label>
+        <input name="target_unit_price" maxlength="100" value="{{ form.target_unit_price or '' }}" />
       </div>
       <div class="form-group">
-        <label>整体预算（可选）</label>
-        <input name="budget" maxlength="100" value="{{ form.budget or '' }}" placeholder="服务费 + 首批货款大致范围" />
+        <label>{{ t('submit.budget') }}</label>
+        <input name="budget" maxlength="100" value="{{ form.budget or '' }}" />
       </div>
       <div class="form-group">
-        <label>货币</label>
+        <label>{{ t('submit.currency') }}</label>
         <select name="currency">
           {% set cur = form.currency or 'USD' %}
           <option value="USD" {% if cur == 'USD' %}selected{% endif %}>USD</option>
@@ -124,58 +121,58 @@
           <option value="EUR" {% if cur == 'EUR' %}selected{% endif %}>EUR</option>
           <option value="GBP" {% if cur == 'GBP' %}selected{% endif %}>GBP</option>
           <option value="HKD" {% if cur == 'HKD' %}selected{% endif %}>HKD</option>
+          <option value="JPY" {% if cur == 'JPY' %}selected{% endif %}>JPY</option>
         </select>
       </div>
       <div class="form-group full">
-        <label>规格 / 材质 / 认证要求</label>
-        <textarea name="product_specs" placeholder="尺寸、材料、颜色、CE/FDA/UL、包装要求等">{{ form.product_specs or '' }}</textarea>
+        <label>{{ t('submit.specs') }}</label>
+        <textarea name="product_specs">{{ form.product_specs or '' }}</textarea>
       </div>
     </div>
 
-    <h3 style="margin-top:1.75rem">4. 实地考察与视频要求</h3>
+    <h3 style="margin-top:1.75rem">{{ t('submit.sec4') }}</h3>
     <div class="form-grid">
       <div class="form-group full">
-        <label>意向城市 / 产业带</label>
-        <input name="preferred_cities" maxlength="300" value="{{ form.preferred_cities or '' }}"
-          placeholder="广州、深圳、东莞、义乌、宁波… 或「推荐即可」" />
+        <label>{{ t('submit.cities') }}</label>
+        <input name="preferred_cities" maxlength="300" value="{{ form.preferred_cities or '' }}" />
       </div>
       <div class="form-group full">
-        <label>已知供应商 / 工厂（如有）</label>
-        <textarea name="known_suppliers" placeholder="公司名、联系人、地址、链接">{{ form.known_suppliers or '' }}</textarea>
+        <label>{{ t('submit.suppliers') }}</label>
+        <textarea name="known_suppliers">{{ form.known_suppliers or '' }}</textarea>
       </div>
       <div class="form-group full">
-        <label>验厂检查重点</label>
-        <textarea name="visit_requirements" placeholder="例如：产线产能、质检流程、是否有外贸经验、社保/消防、能否 OEM…">{{ form.visit_requirements or '' }}</textarea>
+        <label>{{ t('submit.visit') }}</label>
+        <textarea name="visit_requirements">{{ form.visit_requirements or '' }}</textarea>
       </div>
       <div class="form-group full">
-        <label>视频拍摄要求</label>
-        <textarea name="video_requirements" placeholder="实时连线 or 录制成片？时长？要不要英文旁白？特写哪些环节？">{{ form.video_requirements or '' }}</textarea>
+        <label>{{ t('submit.video') }}</label>
+        <textarea name="video_requirements">{{ form.video_requirements or '' }}</textarea>
       </div>
       <div class="form-group">
-        <label>期望时间窗口</label>
-        <input name="timeline" maxlength="200" value="{{ form.timeline or '' }}" placeholder="例如 2 周内 / 3 月展会前" />
+        <label>{{ t('submit.timeline') }}</label>
+        <input name="timeline" maxlength="200" value="{{ form.timeline or '' }}" />
       </div>
       <div class="form-group">
-        <label>货物目的国（如需物流）</label>
+        <label>{{ t('submit.dest_country') }}</label>
         <input name="destination_country" maxlength="100" value="{{ form.destination_country or '' }}" />
       </div>
       <div class="form-group">
-        <label>目的城市</label>
+        <label>{{ t('submit.dest_city') }}</label>
         <input name="destination_city" maxlength="100" value="{{ form.destination_city or '' }}" />
       </div>
       <div class="form-group full">
-        <label>样品 / 收货地址（可选）</label>
+        <label>{{ t('submit.address') }}</label>
         <textarea name="shipping_address">{{ form.shipping_address or '' }}</textarea>
       </div>
       <div class="form-group full">
-        <label>其他备注</label>
-        <textarea name="notes" placeholder="保密要求、竞品忌讳、付款偏好等">{{ form.notes or '' }}</textarea>
+        <label>{{ t('submit.notes') }}</label>
+        <textarea name="notes">{{ form.notes or '' }}</textarea>
       </div>
     </div>
 
     <div class="form-actions">
-      <button class="btn btn-primary" type="submit">提交需求</button>
-      <span class="hint">提交后我们会尽快联系。报价确认前不会产生费用。</span>
+      <button class="btn btn-primary" type="submit">{{ t('submit.btn') }}</button>
+      <span class="hint">{{ t('submit.hint') }}</span>
     </div>
   </form>
 </div>

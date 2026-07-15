@@ -1,94 +1,85 @@
 {% extends "base.html" %}
-{% block title %}服务能力 — {{ site_name }}{% endblock %}
+{% block title %}{{ t('services.title') }} — {{ site_name }}{% endblock %}
 
 {% block content %}
 <div class="container page-header">
-  <h1>服务能力</h1>
-  <p>ToB 采购陪跑，不是个人代购。我们交付的是<strong>可决策的信息</strong>与<strong>可执行的采购结果</strong>。</p>
+  <h1>{{ t('services.title') }}</h1>
+  <p>{{ t('services.lead') }}</p>
 </div>
 
 <div class="container" style="padding-bottom:3rem;">
   <div class="grid-2">
     <div class="form-card">
       <div class="icon-dot">1</div>
-      <h2 style="margin-top:0;font-size:1.25rem;">供应商寻源匹配</h2>
+      <h2 style="margin-top:0;font-size:1.25rem;">{{ t('services.s1_t') }}</h2>
       <ul class="check-list">
-        <li>按品类、目标市场、预算、MOQ 匹配候选工厂/贸易商</li>
-        <li>收集基础资料：产能、主打产品、认证、报价区间</li>
-        <li>输出短名单与对比表，供你筛选后再安排实地</li>
+        <li>{{ t('services.s1_1') }}</li>
+        <li>{{ t('services.s1_2') }}</li>
+        <li>{{ t('services.s1_3') }}</li>
       </ul>
     </div>
     <div class="form-card">
       <div class="icon-dot">2</div>
-      <h2 style="margin-top:0;font-size:1.25rem;">实地验厂 / 工厂考察</h2>
+      <h2 style="margin-top:0;font-size:1.25rem;">{{ t('services.s2_t') }}</h2>
       <ul class="check-list">
-        <li>按你的检查清单进厂（产线、仓库、质检、办公、样品间）</li>
-        <li>拍照/录像记录关键节点，核对是否与宣传一致</li>
-        <li>覆盖常见产业带：珠三角、长三角、义乌等（可按需求指定城市）</li>
+        <li>{{ t('services.s2_1') }}</li>
+        <li>{{ t('services.s2_2') }}</li>
+        <li>{{ t('services.s2_3') }}</li>
       </ul>
     </div>
     <div class="form-card">
       <div class="icon-dot">3</div>
-      <h2 style="margin-top:0;font-size:1.25rem;">视频拍摄 / 实时连线</h2>
+      <h2 style="margin-top:0;font-size:1.25rem;">{{ t('services.s3_t') }}</h2>
       <ul class="check-list">
-        <li>实时视频连线：你在海外远程「逛厂」提问</li>
-        <li>录制成片：适合内部汇报、合伙人决策</li>
-        <li>可按产品特写、包装线、质检台等分镜需求拍摄</li>
+        <li>{{ t('services.s3_1') }}</li>
+        <li>{{ t('services.s3_2') }}</li>
+        <li>{{ t('services.s3_3') }}</li>
       </ul>
     </div>
     <div class="form-card">
       <div class="icon-dot">4</div>
-      <h2 style="margin-top:0;font-size:1.25rem;">打样 / 样品采购</h2>
+      <h2 style="margin-top:0;font-size:1.25rem;">{{ t('services.s4_t') }}</h2>
       <ul class="check-list">
-        <li>代付打样费、催样、改样跟进</li>
-        <li>样品快递到指定国家/地址（费用另计）</li>
-        <li>样品与大货一致性风险提示</li>
+        <li>{{ t('services.s4_1') }}</li>
+        <li>{{ t('services.s4_2') }}</li>
+        <li>{{ t('services.s4_3') }}</li>
       </ul>
     </div>
     <div class="form-card">
       <div class="icon-dot">5</div>
-      <h2 style="margin-top:0;font-size:1.25rem;">质检验货</h2>
+      <h2 style="margin-top:0;font-size:1.25rem;">{{ t('services.s5_t') }}</h2>
       <ul class="check-list">
-        <li>出货前抽检 / 全检（按约定 AQL 或你的标准）</li>
-        <li>问题清单、照片与整改跟进建议</li>
-        <li>降低「货到港口才发现」的损失</li>
+        <li>{{ t('services.s5_1') }}</li>
+        <li>{{ t('services.s5_2') }}</li>
+        <li>{{ t('services.s5_3') }}</li>
       </ul>
     </div>
     <div class="form-card">
       <div class="icon-dot">6</div>
-      <h2 style="margin-top:0;font-size:1.25rem;">议价 · 代采 · 物流协助</h2>
+      <h2 style="margin-top:0;font-size:1.25rem;">{{ t('services.s6_t') }}</h2>
       <ul class="check-list">
-        <li>中文当面谈价格、MOQ、账期与交期</li>
-        <li>确认后可代采下单、付款节点提醒与跟单</li>
-        <li>国内集货、出口与国际物流对接协助</li>
+        <li>{{ t('services.s6_1') }}</li>
+        <li>{{ t('services.s6_2') }}</li>
+        <li>{{ t('services.s6_3') }}</li>
       </ul>
     </div>
   </div>
 
   <div class="form-card" style="margin-top:1.5rem;">
-    <h2 style="margin-top:0;">交付物示例</h2>
+    <h2 style="margin-top:0;">{{ t('services.deliver_title') }}</h2>
     <div class="grid-3">
-      <div>
-        <strong>考察报告</strong>
-        <p class="muted">工厂概况、优劣势、风险点、建议是否合作</p>
-      </div>
-      <div>
-        <strong>视频 / 照片包</strong>
-        <p class="muted">产线、仓库、样品、包装细节，可分享链接交付</p>
-      </div>
-      <div>
-        <strong>报价对比表</strong>
-        <p class="muted">多供应商单价、MOQ、交期、付款条件并排对比</p>
-      </div>
+      <div><strong>{{ t('services.d1_t') }}</strong><p class="muted">{{ t('services.d1_d') }}</p></div>
+      <div><strong>{{ t('services.d2_t') }}</strong><p class="muted">{{ t('services.d2_d') }}</p></div>
+      <div><strong>{{ t('services.d3_t') }}</strong><p class="muted">{{ t('services.d3_d') }}</p></div>
     </div>
   </div>
 
   <div class="cta-band" style="margin-top:1.5rem;">
     <div>
-      <h2>组合服务可打包报价</h2>
-      <p>例如：「3 家工厂验厂 + 视频 + 样品」按天/按厂报价，先沟通再执行。</p>
+      <h2>{{ t('services.cta_title') }}</h2>
+      <p>{{ t('services.cta_sub') }}</p>
     </div>
-    <a class="btn btn-primary" href="/submit">提交需求获取方案</a>
+    <a class="btn btn-primary" href="/submit">{{ t('services.cta_btn') }}</a>
   </div>
 </div>
 {% endblock %}

@@ -1,13 +1,14 @@
 from fastapi import APIRouter, Depends, Form, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import DemandOrder, OrderStatus, StatusLog, generate_order_no
+from app.templating import render
 
 router = APIRouter(tags=["public"])
-templates: Jinja2Templates  # set from main
+templates: Jinja2Templates  # set from main for compatibility
 
 
 def _parse_services(raw: list[str] | str | None) -> str | None:
@@ -20,30 +21,27 @@ def _parse_services(raw: list[str] | str | None) -> str | None:
     return ",".join(items) if items else None
 
 
-@router.get("/", response_class=HTMLResponse)
+@router.get("/")
 async def home(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return render(request, "index.html")
 
 
-@router.get("/services", response_class=HTMLResponse)
+@router.get("/services")
 async def services_page(request: Request):
-    return templates.TemplateResponse("services.html", {"request": request})
+    return render(request, "services.html")
 
 
-@router.get("/about", response_class=HTMLResponse)
+@router.get("/about")
 async def about_page(request: Request):
-    return templates.TemplateResponse("about.html", {"request": request})
+    return render(request, "about.html")
 
 
-@router.get("/submit", response_class=HTMLResponse)
+@router.get("/submit")
 async def submit_form(request: Request):
-    return templates.TemplateResponse(
-        "submit.html",
-        {"request": request, "error": None, "form": {}, "selected_services": []},
-    )
+    return render(request, "submit.html", {"error": None, "form": {}, "selected_services": []})
 
 
-@router.post("/submit", response_class=HTMLResponse)
+@router.post("/submit")
 async def submit_demand(
     request: Request,
     customer_name: str = Form(...),
@@ -71,7 +69,7 @@ async def submit_demand(
     visit_requirements: str = Form(""),
     video_requirements: str = Form(""),
     timeline: str = Form(""),
-    language: str = Form("中文/English"),
+    language: str = Form(""),
     destination_country: str = Form(""),
     destination_city: str = Form(""),
     shipping_address: str = Form(""),
@@ -81,6 +79,7 @@ async def submit_demand(
     form_data = await request.form()
     selected = form_data.getlist("service_types")
     service_types = _parse_services(list(selected))
+    t = request.state.t
 
     form = {
         "customer_name": customer_name,
@@ -116,11 +115,11 @@ async def submit_demand(
     }
 
     if not customer_name.strip() or not customer_phone.strip() or not product_name.strip():
-        return templates.TemplateResponse(
+        return render(
+            request,
             "submit.html",
             {
-                "request": request,
-                "error": "请填写联系人姓名、电话，以及采购/考察的产品或品类。",
+                "error": t("submit.err_required"),
                 "form": form,
                 "selected_services": selected,
             },
@@ -135,6 +134,9 @@ async def submit_demand(
         if not db.query(DemandOrder).filter(DemandOrder.order_no == order_no).first():
             break
         order_no = generate_order_no()
+
+    # Prefer UI language if form language empty
+    lang_pref = language.strip() or getattr(request.state, "lang", "zh")
 
     order = DemandOrder(
         order_no=order_no,
@@ -164,7 +166,7 @@ async def submit_demand(
         visit_requirements=visit_requirements.strip() or None,
         video_requirements=video_requirements.strip() or None,
         timeline=timeline.strip() or None,
-        language=language.strip() or None,
+        language=lang_pref,
         destination_country=destination_country.strip() or "",
         destination_city=destination_city.strip() or None,
         shipping_address=shipping_address.strip() or None,
@@ -178,7 +180,7 @@ async def submit_demand(
             order_id=order.id,
             from_status=None,
             to_status=OrderStatus.pending.value,
-            note="企业客户提交采购/考察需求",
+            note="request submitted",
         )
     )
     db.commit()
@@ -186,29 +188,27 @@ async def submit_demand(
     return RedirectResponse(url=f"/success/{order.order_no}", status_code=303)
 
 
-@router.get("/success/{order_no}", response_class=HTMLResponse)
+@router.get("/success/{order_no}")
 async def submit_success(request: Request, order_no: str, db: Session = Depends(get_db)):
     order = db.query(DemandOrder).filter(DemandOrder.order_no == order_no).first()
     if not order:
-        return templates.TemplateResponse("404.html", {"request": request}, status_code=404)
-    return templates.TemplateResponse("success.html", {"request": request, "order": order})
+        return render(request, "404.html", status_code=404)
+    return render(request, "success.html", {"order": order})
 
 
-@router.get("/track", response_class=HTMLResponse)
+@router.get("/track")
 async def track_form(request: Request):
-    return templates.TemplateResponse(
-        "track.html",
-        {"request": request, "error": None, "order": None, "query": {}},
-    )
+    return render(request, "track.html", {"error": None, "order": None, "query": {}})
 
 
-@router.post("/track", response_class=HTMLResponse)
+@router.post("/track")
 async def track_order(
     request: Request,
     order_no: str = Form(...),
     customer_phone: str = Form(...),
     db: Session = Depends(get_db),
 ):
+    t = request.state.t
     order_no = order_no.strip().upper()
     phone = customer_phone.strip()
     order = (
@@ -217,21 +217,21 @@ async def track_order(
         .first()
     )
     if not order:
-        return templates.TemplateResponse(
+        return render(
+            request,
             "track.html",
             {
-                "request": request,
-                "error": "未找到需求单，请核对需求编号与联系电话。",
+                "error": t("track.err"),
                 "order": None,
                 "query": {"order_no": order_no, "customer_phone": phone},
             },
             status_code=404,
         )
     active_quote = next((q for q in order.quotes if q.is_active), None)
-    return templates.TemplateResponse(
+    return render(
+        request,
         "track.html",
         {
-            "request": request,
             "error": None,
             "order": order,
             "active_quote": active_quote,
@@ -240,6 +240,6 @@ async def track_order(
     )
 
 
-@router.get("/how-it-works", response_class=HTMLResponse)
+@router.get("/how-it-works")
 async def how_it_works(request: Request):
-    return templates.TemplateResponse("how.html", {"request": request})
+    return render(request, "how.html")

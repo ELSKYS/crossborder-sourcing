@@ -1,7 +1,8 @@
 import os
+from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, Form, Query, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
@@ -9,47 +10,39 @@ from sqlalchemy.orm import Session
 from app.auth import COOKIE_NAME, create_access_token, get_current_admin, verify_password
 from app.config import get_settings
 from app.database import get_db
-from app.models import STATUS_LABELS, AdminUser, DemandOrder, OrderStatus, Quote, StatusLog
+from app.models import AdminUser, DemandOrder, OrderStatus, Quote, StatusLog
+from app.templating import render
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 templates: Jinja2Templates  # set from main
 
 
-def _require_admin(request: Request, db: Session) -> AdminUser | RedirectResponse:
-    admin = get_current_admin(request, db)
-    if not admin:
-        return RedirectResponse(url="/admin/login", status_code=303)
-    return admin
-
-
-@router.get("/login", response_class=HTMLResponse)
+@router.get("/login")
 async def login_page(request: Request, db: Session = Depends(get_db)):
     if get_current_admin(request, db):
         return RedirectResponse(url="/admin", status_code=303)
-    return templates.TemplateResponse(
-        "admin/login.html",
-        {"request": request, "error": None},
-    )
+    return render(request, "admin/login.html", {"error": None})
 
 
-@router.post("/login", response_class=HTMLResponse)
+@router.post("/login")
 async def login_submit(
     request: Request,
     username: str = Form(...),
     password: str = Form(...),
     db: Session = Depends(get_db),
 ):
+    t = request.state.t
     user = db.query(AdminUser).filter(AdminUser.username == username.strip()).first()
     if not user or not verify_password(password, user.password_hash):
-        return templates.TemplateResponse(
+        return render(
+            request,
             "admin/login.html",
-            {"request": request, "error": "用户名或密码错误"},
+            {"error": t("admin.login_err")},
             status_code=401,
         )
     token = create_access_token(user.username)
     response = RedirectResponse(url="/admin", status_code=303)
     settings = get_settings()
-    # HTTPS on Railway; keep Secure=False for local http://
     secure = bool(os.getenv("RAILWAY_ENVIRONMENT"))
     response.set_cookie(
         key=COOKIE_NAME,
@@ -69,8 +62,8 @@ async def logout():
     return response
 
 
-@router.get("", response_class=HTMLResponse)
-@router.get("/", response_class=HTMLResponse)
+@router.get("")
+@router.get("/")
 async def dashboard(
     request: Request,
     status: str | None = Query(None),
@@ -101,16 +94,15 @@ async def dashboard(
         )
     orders = query.order_by(DemandOrder.created_at.desc()).limit(200).all()
 
-    # stats
     total = db.query(DemandOrder).count()
     pending = db.query(DemandOrder).filter(DemandOrder.status == OrderStatus.pending).count()
     sourcing = db.query(DemandOrder).filter(DemandOrder.status == OrderStatus.sourcing).count()
     quoted = db.query(DemandOrder).filter(DemandOrder.status == OrderStatus.quoted).count()
 
-    return templates.TemplateResponse(
+    return render(
+        request,
         "admin/dashboard.html",
         {
-            "request": request,
             "admin": admin,
             "orders": orders,
             "filter_status": status or "",
@@ -125,7 +117,7 @@ async def dashboard(
     )
 
 
-@router.get("/orders/{order_id}", response_class=HTMLResponse)
+@router.get("/orders/{order_id}")
 async def order_detail(request: Request, order_id: int, db: Session = Depends(get_db)):
     admin = get_current_admin(request, db)
     if not admin:
@@ -133,15 +125,14 @@ async def order_detail(request: Request, order_id: int, db: Session = Depends(ge
 
     order = db.query(DemandOrder).filter(DemandOrder.id == order_id).first()
     if not order:
-        return templates.TemplateResponse("404.html", {"request": request}, status_code=404)
+        return render(request, "404.html", status_code=404)
 
-    return templates.TemplateResponse(
+    return render(
+        request,
         "admin/order_detail.html",
         {
-            "request": request,
             "admin": admin,
             "order": order,
-            "status_labels": STATUS_LABELS,
             "message": request.query_params.get("msg"),
         },
     )
@@ -157,18 +148,20 @@ async def update_status(
     deliverable_links: str = Form(""),
     db: Session = Depends(get_db),
 ):
+    t = request.state.t
     admin = get_current_admin(request, db)
     if not admin:
         return RedirectResponse(url="/admin/login", status_code=303)
 
     order = db.query(DemandOrder).filter(DemandOrder.id == order_id).first()
     if not order:
-        return templates.TemplateResponse("404.html", {"request": request}, status_code=404)
+        return render(request, "404.html", status_code=404)
 
     try:
         new_status = OrderStatus(status)
     except ValueError:
-        return RedirectResponse(url=f"/admin/orders/{order_id}?msg=无效状态", status_code=303)
+        msg = quote(t("admin.msg_bad_status"))
+        return RedirectResponse(url=f"/admin/orders/{order_id}?msg={msg}", status_code=303)
 
     old = order.status
     if old != new_status:
@@ -187,7 +180,8 @@ async def update_status(
     order.deliverable_links = deliverable_links.strip() or None
 
     db.commit()
-    return RedirectResponse(url=f"/admin/orders/{order_id}?msg=状态已更新", status_code=303)
+    msg = quote(t("admin.msg_saved"))
+    return RedirectResponse(url=f"/admin/orders/{order_id}?msg={msg}", status_code=303)
 
 
 @router.post("/orders/{order_id}/quote")
@@ -205,19 +199,19 @@ async def add_quote(
     set_status_quoted: str = Form("1"),
     db: Session = Depends(get_db),
 ):
+    t = request.state.t
     admin = get_current_admin(request, db)
     if not admin:
         return RedirectResponse(url="/admin/login", status_code=303)
 
     order = db.query(DemandOrder).filter(DemandOrder.id == order_id).first()
     if not order:
-        return templates.TemplateResponse("404.html", {"request": request}, status_code=404)
+        return render(request, "404.html", status_code=404)
 
-    # deactivate previous quotes
     for q in order.quotes:
         q.is_active = 0
 
-    quote = Quote(
+    quote_row = Quote(
         order_id=order.id,
         product_price=product_price,
         shipping_fee=shipping_fee or 0,
@@ -229,7 +223,7 @@ async def add_quote(
         details=details.strip() or None,
         is_active=1,
     )
-    db.add(quote)
+    db.add(quote_row)
 
     if set_status_quoted == "1" and order.status not in (
         OrderStatus.confirmed,
@@ -245,9 +239,10 @@ async def add_quote(
                 order_id=order.id,
                 from_status=old.value,
                 to_status=OrderStatus.quoted.value,
-                note="管理员提交报价",
+                note="quote submitted",
             )
         )
 
     db.commit()
-    return RedirectResponse(url=f"/admin/orders/{order_id}?msg=报价已保存", status_code=303)
+    msg = quote(t("admin.msg_quote"))
+    return RedirectResponse(url=f"/admin/orders/{order_id}?msg={msg}", status_code=303)

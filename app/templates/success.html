@@ -1,28 +1,28 @@
 {% extends "base.html" %}
-{% block title %}提交成功 — {{ site_name }}{% endblock %}
+{% block title %}{{ t('success.title') }} — {{ site_name }}{% endblock %}
 
 {% block content %}
 <div class="container" style="padding: 2rem 0 3rem;">
   <div class="form-card success-box">
-    <div class="eyebrow" style="margin:0 auto 1rem;">需求已收到</div>
-    <h1 style="margin:0 0 0.5rem;">感谢提交</h1>
-    <p style="color:var(--muted);margin:0;">请保存需求编号。后续可用「编号 + 联系电话」查询进度、报价与交付链接。</p>
+    <div class="eyebrow" style="margin:0 auto 1rem;">{{ t('success.eyebrow') }}</div>
+    <h1 style="margin:0 0 0.5rem;">{{ t('success.title') }}</h1>
+    <p style="color:var(--muted);margin:0;">{{ t('success.lead') }}</p>
     <div class="order-no">{{ order.order_no }}</div>
     <p style="margin:0 0 0.5rem;color:var(--muted);">
       {% if order.company_name %}{{ order.company_name }} · {% endif %}
       {{ order.product_name }}
     </p>
-    {% if order.service_labels() %}
+    {% if order.service_list() %}
     <p style="margin:0 0 1.5rem;">
-      {% for s in order.service_labels() %}
-      <span class="badge badge-sourcing" style="margin:0.15rem;">{{ s }}</span>
+      {% for code in order.service_list() %}
+      <span class="badge badge-sourcing" style="margin:0.15rem;">{{ t('service.' ~ code) }}</span>
       {% endfor %}
     </p>
     {% endif %}
     <div class="hero-actions" style="justify-content:center;">
-      <a class="btn btn-primary" href="/track">查询进度</a>
-      <a class="btn btn-ghost" href="/submit">再提交一条</a>
-      <a class="btn btn-ghost" href="/">返回首页</a>
+      <a class="btn btn-primary" href="/track">{{ t('success.track') }}</a>
+      <a class="btn btn-ghost" href="/submit">{{ t('success.again') }}</a>
+      <a class="btn btn-ghost" href="/">{{ t('success.home') }}</a>
     </div>
   </div>
 </div>

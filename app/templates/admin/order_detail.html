@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}需求 {{ order.order_no }} — {{ site_name }}{% endblock %}
+{% block title %}{{ order.order_no }} — {{ site_name }}{% endblock %}
 
 {% block content %}
 <div class="container page-header" style="display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;">
@@ -10,7 +10,7 @@
       · {{ order.product_name }}
     </p>
   </div>
-  <a class="btn btn-ghost btn-sm" href="/admin">← 返回列表</a>
+  <a class="btn btn-ghost btn-sm" href="/admin">{{ t('admin.back') }}</a>
 </div>
 
 <div class="container" style="padding-bottom:3rem;">
@@ -20,36 +20,35 @@
 
   <div class="detail-grid">
     <div class="form-card">
-      <h3 style="margin-top:0;">客户与需求详情</h3>
-      {% if order.company_name %}<div class="kv"><div class="k">公司</div><div class="v">{{ order.company_name }}</div></div>{% endif %}
-      <div class="kv"><div class="k">联系人</div><div class="v">{{ order.customer_name }}{% if order.job_title %} · {{ order.job_title }}{% endif %}</div></div>
-      <div class="kv"><div class="k">电话</div><div class="v">{{ order.customer_phone }}</div></div>
-      {% if order.customer_email %}<div class="kv"><div class="k">邮箱</div><div class="v">{{ order.customer_email }}</div></div>{% endif %}
-      {% if order.customer_wechat %}<div class="kv"><div class="k">微信</div><div class="v">{{ order.customer_wechat }}</div></div>{% endif %}
-      {% if order.customer_whatsapp %}<div class="kv"><div class="k">WhatsApp</div><div class="v">{{ order.customer_whatsapp }}</div></div>{% endif %}
-      {% if order.company_country %}<div class="kv"><div class="k">客户国家</div><div class="v">{{ order.company_country }}{% if order.company_city %} · {{ order.company_city }}{% endif %}</div></div>{% endif %}
-      <div class="kv"><div class="k">产品</div><div class="v">{{ order.product_name }}</div></div>
-      {% if order.product_category %}<div class="kv"><div class="k">品类</div><div class="v">{{ order.product_category }}</div></div>{% endif %}
-      {% if order.target_market %}<div class="kv"><div class="k">目标市场</div><div class="v">{{ order.target_market }}</div></div>{% endif %}
-      <div class="kv"><div class="k">数量</div><div class="v">{{ order.quantity }}{% if order.moq_note %} · {{ order.moq_note }}{% endif %}</div></div>
-      {% if order.target_unit_price %}<div class="kv"><div class="k">目标单价</div><div class="v">{{ order.target_unit_price }}</div></div>{% endif %}
-      {% if order.budget %}<div class="kv"><div class="k">预算</div><div class="v">{{ order.budget }} {{ order.currency }}</div></div>{% endif %}
-      {% if order.service_labels() %}<div class="kv"><div class="k">服务</div><div class="v">{{ order.service_labels()|join('、') }}</div></div>{% endif %}
-      {% if order.preferred_cities %}<div class="kv"><div class="k">城市</div><div class="v">{{ order.preferred_cities }}</div></div>{% endif %}
-      {% if order.known_suppliers %}<div class="kv"><div class="k">已知供应商</div><div class="v">{{ order.known_suppliers }}</div></div>{% endif %}
-      {% if order.visit_requirements %}<div class="kv"><div class="k">验厂重点</div><div class="v">{{ order.visit_requirements }}</div></div>{% endif %}
-      {% if order.video_requirements %}<div class="kv"><div class="k">视频要求</div><div class="v">{{ order.video_requirements }}</div></div>{% endif %}
-      {% if order.timeline %}<div class="kv"><div class="k">时间窗口</div><div class="v">{{ order.timeline }}</div></div>{% endif %}
-      {% if order.product_link %}<div class="kv"><div class="k">链接</div><div class="v"><a href="{{ order.product_link }}" target="_blank" rel="noopener">{{ order.product_link }}</a></div></div>{% endif %}
-      {% if order.product_specs %}<div class="kv"><div class="k">规格</div><div class="v">{{ order.product_specs }}</div></div>{% endif %}
-      {% if order.notes %}<div class="kv"><div class="k">备注</div><div class="v">{{ order.notes }}</div></div>{% endif %}
+      <h3 style="margin-top:0;">{{ t('admin.detail_title') }}</h3>
+      {% if order.company_name %}<div class="kv"><div class="k">{{ t('track.company') }}</div><div class="v">{{ order.company_name }}</div></div>{% endif %}
+      <div class="kv"><div class="k">{{ t('track.contact') }}</div><div class="v">{{ order.customer_name }}{% if order.job_title %} · {{ order.job_title }}{% endif %}</div></div>
+      <div class="kv"><div class="k">{{ t('track.phone') }}</div><div class="v">{{ order.customer_phone }}</div></div>
+      {% if order.customer_email %}<div class="kv"><div class="k">{{ t('submit.email') }}</div><div class="v">{{ order.customer_email }}</div></div>{% endif %}
+      {% if order.customer_wechat %}<div class="kv"><div class="k">{{ t('submit.wechat') }}</div><div class="v">{{ order.customer_wechat }}</div></div>{% endif %}
+      {% if order.customer_whatsapp %}<div class="kv"><div class="k">{{ t('submit.whatsapp') }}</div><div class="v">{{ order.customer_whatsapp }}</div></div>{% endif %}
+      {% if order.company_country %}<div class="kv"><div class="k">{{ t('submit.country') }}</div><div class="v">{{ order.company_country }}{% if order.company_city %} · {{ order.company_city }}{% endif %}</div></div>{% endif %}
+      <div class="kv"><div class="k">{{ t('track.product') }}</div><div class="v">{{ order.product_name }}</div></div>
+      {% if order.product_category %}<div class="kv"><div class="k">{{ t('track.category') }}</div><div class="v">{{ order.product_category }}</div></div>{% endif %}
+      {% if order.target_market %}<div class="kv"><div class="k">{{ t('submit.market') }}</div><div class="v">{{ order.target_market }}</div></div>{% endif %}
+      <div class="kv"><div class="k">{{ t('track.qty') }}</div><div class="v">{{ order.quantity }}{% if order.moq_note %} · {{ order.moq_note }}{% endif %}</div></div>
+      {% if order.service_list() %}<div class="kv"><div class="k">{{ t('track.services') }}</div><div class="v">{% for code in order.service_list() %}{{ t('service.' ~ code) }}{% if not loop.last %}、{% endif %}{% endfor %}</div></div>{% endif %}
+      {% if order.preferred_cities %}<div class="kv"><div class="k">{{ t('track.cities') }}</div><div class="v">{{ order.preferred_cities }}</div></div>{% endif %}
+      {% if order.known_suppliers %}<div class="kv"><div class="k">{{ t('submit.suppliers') }}</div><div class="v">{{ order.known_suppliers }}</div></div>{% endif %}
+      {% if order.visit_requirements %}<div class="kv"><div class="k">{{ t('track.visit') }}</div><div class="v">{{ order.visit_requirements }}</div></div>{% endif %}
+      {% if order.video_requirements %}<div class="kv"><div class="k">{{ t('track.video') }}</div><div class="v">{{ order.video_requirements }}</div></div>{% endif %}
+      {% if order.timeline %}<div class="kv"><div class="k">{{ t('track.timeline') }}</div><div class="v">{{ order.timeline }}</div></div>{% endif %}
+      {% if order.language %}<div class="kv"><div class="k">{{ t('submit.language') }}</div><div class="v">{{ order.language }}</div></div>{% endif %}
+      {% if order.product_link %}<div class="kv"><div class="k">{{ t('submit.link') }}</div><div class="v"><a href="{{ order.product_link }}" target="_blank" rel="noopener">{{ order.product_link }}</a></div></div>{% endif %}
+      {% if order.product_specs %}<div class="kv"><div class="k">{{ t('submit.specs') }}</div><div class="v">{{ order.product_specs }}</div></div>{% endif %}
+      {% if order.notes %}<div class="kv"><div class="k">{{ t('submit.notes') }}</div><div class="v">{{ order.notes }}</div></div>{% endif %}
     </div>
 
     <div>
       <form class="form-card" method="post" action="/admin/orders/{{ order.id }}/status" style="margin-bottom:1rem;">
-        <h3 style="margin-top:0;">更新状态 / 交付</h3>
+        <h3 style="margin-top:0;">{{ t('admin.update_title') }}</h3>
         <div class="form-group" style="margin-bottom:0.8rem;">
-          <label>状态</label>
+          <label>{{ t('admin.filter_status') }}</label>
           <select name="status">
             {% for s in all_statuses %}
             <option value="{{ s }}" {% if order.status.value == s %}selected{% endif %}>{{ status_labels.get(s, s) }}</option>
@@ -57,65 +56,66 @@
           </select>
         </div>
         <div class="form-group" style="margin-bottom:0.8rem;">
-          <label>进度备注（客户可见）</label>
-          <input name="note" placeholder="例如：已预约东莞 2 家工厂，周三拍摄" />
+          <label>{{ t('admin.note_client') }}</label>
+          <input name="note" />
         </div>
         <div class="form-group" style="margin-bottom:0.8rem;">
-          <label>交付链接（报告/视频/网盘，客户可见）</label>
-          <textarea name="deliverable_links" placeholder="每行一个链接或说明">{{ order.deliverable_links or '' }}</textarea>
+          <label>{{ t('admin.deliverables') }}</label>
+          <textarea name="deliverable_links">{{ order.deliverable_links or '' }}</textarea>
         </div>
         <div class="form-group" style="margin-bottom:0.8rem;">
-          <label>内部备注（仅后台）</label>
+          <label>{{ t('admin.internal') }}</label>
           <textarea name="admin_notes">{{ order.admin_notes or '' }}</textarea>
         </div>
-        <button class="btn btn-primary" type="submit">保存</button>
+        <button class="btn btn-primary" type="submit">{{ t('admin.save') }}</button>
       </form>
 
       <form class="form-card" method="post" action="/admin/orders/{{ order.id }}/quote" style="margin-bottom:1rem;">
-        <h3 style="margin-top:0;">提交服务方案报价</h3>
+        <h3 style="margin-top:0;">{{ t('admin.quote_title') }}</h3>
         <div class="form-grid">
           <div class="form-group">
-            <label>货物/样品成本预估</label>
+            <label>{{ t('admin.q_goods') }}</label>
             <input name="product_price" type="number" step="0.01" min="0" required value="0" />
           </div>
           <div class="form-group">
-            <label>物流预估</label>
+            <label>{{ t('admin.q_ship') }}</label>
             <input name="shipping_fee" type="number" step="0.01" min="0" value="0" />
           </div>
           <div class="form-group">
-            <label>服务费</label>
+            <label>{{ t('admin.q_service') }}</label>
             <input name="service_fee" type="number" step="0.01" min="0" value="0" />
           </div>
           <div class="form-group">
-            <label>差旅 / 拍摄 / 其他</label>
+            <label>{{ t('admin.q_other') }}</label>
             <input name="other_fee" type="number" step="0.01" min="0" value="0" />
           </div>
           <div class="form-group">
-            <label>货币</label>
+            <label>{{ t('submit.currency') }}</label>
             <select name="currency">
               <option value="USD">USD</option>
               <option value="CNY">CNY</option>
               <option value="EUR">EUR</option>
               <option value="GBP">GBP</option>
               <option value="HKD">HKD</option>
+              <option value="JPY">JPY</option>
             </select>
           </div>
           <div class="form-group">
-            <label>预计周期</label>
-            <input name="estimated_days" placeholder="例如 5-8 个工作日" />
+            <label>{{ t('admin.q_days') }}</label>
+            <input name="estimated_days" />
           </div>
           <div class="form-group full">
-            <label>供应商/行程（内部）</label>
-            <input name="supplier_info" placeholder="工厂名、联系人，客户不可见" />
+            <label>{{ t('admin.q_supplier') }}</label>
+            <input name="supplier_info" />
           </div>
           <div class="form-group full">
-            <label>方案说明（客户可见）</label>
-            <textarea name="details" placeholder="含几天行程、几家厂、是否含视频剪辑、不含哪些费用"></textarea>
+            <label>{{ t('admin.q_details') }}</label>
+            <textarea name="details"></textarea>
           </div>
         </div>
         <input type="hidden" name="set_status_quoted" value="1" />
         <div class="form-actions">
-          <button class="btn btn-primary" type="submit">保存报价并标记为已报价</button>
+          <button class="btn btn-primary" type="submit">{{ t('admin.q_save') }}</button>
         </div>
       </form>
     </div>
@@ -123,26 +123,26 @@
 
   <div class="detail-grid" style="margin-top:1rem;">
     <div class="form-card">
-      <h3 style="margin-top:0;">报价历史</h3>
+      <h3 style="margin-top:0;">{{ t('admin.quote_history') }}</h3>
       {% for q in order.quotes %}
       <div style="padding:0.8rem 0;border-bottom:1px solid var(--border);">
         <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
           <strong>{{ '%.2f'|format(q.total) }} {{ q.currency }}</strong>
-          <span class="badge {% if q.is_active %}badge-quoted{% endif %}">{% if q.is_active %}当前{% else %}历史{% endif %}</span>
+          <span class="badge {% if q.is_active %}badge-quoted{% endif %}">{% if q.is_active %}{{ t('admin.current') }}{% else %}{{ t('admin.history') }}{% endif %}</span>
         </div>
         <div style="color:var(--muted);font-size:0.88rem;margin-top:0.3rem;">
-          货/样 {{ '%.2f'|format(q.product_price) }} + 物流 {{ '%.2f'|format(q.shipping_fee) }} + 服务 {{ '%.2f'|format(q.service_fee) }} + 其他 {{ '%.2f'|format(q.other_fee) }}
+          {{ t('track.q_goods') }} {{ '%.2f'|format(q.product_price) }} + {{ t('track.q_ship') }} {{ '%.2f'|format(q.shipping_fee) }} + {{ t('track.q_service') }} {{ '%.2f'|format(q.service_fee) }} + {{ t('track.q_other') }} {{ '%.2f'|format(q.other_fee) }}
         </div>
         {% if q.details %}<div style="font-size:0.9rem;">{{ q.details }}</div>{% endif %}
         <div style="color:var(--muted);font-size:0.8rem;margin-top:0.25rem;">{{ q.created_at.strftime('%Y-%m-%d %H:%M') if q.created_at else '' }}</div>
       </div>
       {% else %}
-      <p style="color:var(--muted);margin:0;">暂无报价</p>
+      <p style="color:var(--muted);margin:0;">{{ t('admin.no_quote') }}</p>
       {% endfor %}
     </div>
 
     <div class="form-card">
-      <h3 style="margin-top:0;">状态日志</h3>
+      <h3 style="margin-top:0;">{{ t('admin.logs') }}</h3>
       <ul class="timeline">
         {% for log in order.status_logs %}
         <li>
@@ -151,7 +151,7 @@
           {% if log.note %}<div class="t-note">{{ log.note }}</div>{% endif %}
         </li>
         {% else %}
-        <li><div class="t-title">暂无</div></li>
+        <li><div class="t-title">{{ t('admin.none') }}</div></li>
         {% endfor %}
       </ul>
     </div>

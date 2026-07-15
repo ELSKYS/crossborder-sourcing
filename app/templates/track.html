@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}查询进度 — {{ site_name }}{% endblock %}
+{% block title %}{{ t('track.title') }} — {{ site_name }}{% endblock %}
 
 {% block content %}
 <div class="container page-header">
-  <h1>查询需求进度</h1>
-  <p>输入提交成功时的需求编号，以及当时填写的联系电话。</p>
+  <h1>{{ t('track.title') }}</h1>
+  <p>{{ t('track.lead') }}</p>
 </div>
 
 <div class="container">
@@ -14,16 +14,16 @@
     {% endif %}
     <div class="form-grid" style="grid-template-columns:1fr;">
       <div class="form-group">
-        <label>需求编号 <span class="req">*</span></label>
-        <input name="order_no" required value="{{ query.order_no or '' }}" placeholder="例如 CS-20260716-A3K9" style="text-transform:uppercase;" />
+        <label>{{ t('track.id') }} <span class="req">{{ t('req') }}</span></label>
+        <input name="order_no" required value="{{ query.order_no or '' }}" placeholder="CS-20260716-A3K9" style="text-transform:uppercase;" />
       </div>
       <div class="form-group">
-        <label>联系电话 <span class="req">*</span></label>
+        <label>{{ t('track.phone') }} <span class="req">{{ t('req') }}</span></label>
         <input name="customer_phone" required value="{{ query.customer_phone or '' }}" />
       </div>
     </div>
     <div class="form-actions">
-      <button class="btn btn-primary" type="submit">查询</button>
+      <button class="btn btn-primary" type="submit">{{ t('track.btn') }}</button>
     </div>
   </form>
 
@@ -34,23 +34,23 @@
         <h2 style="margin:0;font-size:1.2rem;">{{ order.order_no }}</h2>
         <span class="badge badge-{{ order.status.value }}">{{ status_labels.get(order.status.value, order.status.value) }}</span>
       </div>
-      {% if order.company_name %}<div class="kv"><div class="k">公司</div><div class="v">{{ order.company_name }}</div></div>{% endif %}
-      <div class="kv"><div class="k">联系人</div><div class="v">{{ order.customer_name }}{% if order.job_title %} · {{ order.job_title }}{% endif %}</div></div>
-      <div class="kv"><div class="k">产品 / 品类</div><div class="v">{{ order.product_name }}</div></div>
-      {% if order.product_category %}<div class="kv"><div class="k">分类</div><div class="v">{{ order.product_category }}</div></div>{% endif %}
-      <div class="kv"><div class="k">预估数量</div><div class="v">{{ order.quantity }}{% if order.moq_note %}（{{ order.moq_note }}）{% endif %}</div></div>
-      {% if order.service_labels() %}
-      <div class="kv"><div class="k">所需服务</div><div class="v">{{ order.service_labels()|join('、') }}</div></div>
+      {% if order.company_name %}<div class="kv"><div class="k">{{ t('track.company') }}</div><div class="v">{{ order.company_name }}</div></div>{% endif %}
+      <div class="kv"><div class="k">{{ t('track.contact') }}</div><div class="v">{{ order.customer_name }}{% if order.job_title %} · {{ order.job_title }}{% endif %}</div></div>
+      <div class="kv"><div class="k">{{ t('track.product') }}</div><div class="v">{{ order.product_name }}</div></div>
+      {% if order.product_category %}<div class="kv"><div class="k">{{ t('track.category') }}</div><div class="v">{{ order.product_category }}</div></div>{% endif %}
+      <div class="kv"><div class="k">{{ t('track.qty') }}</div><div class="v">{{ order.quantity }}{% if order.moq_note %}（{{ order.moq_note }}）{% endif %}</div></div>
+      {% if order.service_list() %}
+      <div class="kv"><div class="k">{{ t('track.services') }}</div><div class="v">{% for code in order.service_list() %}{{ t('service.' ~ code) }}{% if not loop.last %}、{% endif %}{% endfor %}</div></div>
       {% endif %}
-      {% if order.preferred_cities %}<div class="kv"><div class="k">意向城市</div><div class="v">{{ order.preferred_cities }}</div></div>{% endif %}
-      {% if order.timeline %}<div class="kv"><div class="k">时间窗口</div><div class="v">{{ order.timeline }}</div></div>{% endif %}
-      {% if order.visit_requirements %}<div class="kv"><div class="k">验厂重点</div><div class="v">{{ order.visit_requirements }}</div></div>{% endif %}
-      {% if order.video_requirements %}<div class="kv"><div class="k">视频要求</div><div class="v">{{ order.video_requirements }}</div></div>{% endif %}
-      <div class="kv"><div class="k">提交时间</div><div class="v">{{ order.created_at.strftime('%Y-%m-%d %H:%M') if order.created_at else '-' }}</div></div>
+      {% if order.preferred_cities %}<div class="kv"><div class="k">{{ t('track.cities') }}</div><div class="v">{{ order.preferred_cities }}</div></div>{% endif %}
+      {% if order.timeline %}<div class="kv"><div class="k">{{ t('track.timeline') }}</div><div class="v">{{ order.timeline }}</div></div>{% endif %}
+      {% if order.visit_requirements %}<div class="kv"><div class="k">{{ t('track.visit') }}</div><div class="v">{{ order.visit_requirements }}</div></div>{% endif %}
+      {% if order.video_requirements %}<div class="kv"><div class="k">{{ t('track.video') }}</div><div class="v">{{ order.video_requirements }}</div></div>{% endif %}
+      <div class="kv"><div class="k">{{ t('track.submitted') }}</div><div class="v">{{ order.created_at.strftime('%Y-%m-%d %H:%M') if order.created_at else '-' }}</div></div>
 
       {% if order.deliverable_links %}
       <div class="alert alert-success" style="margin-top:1rem;">
-        <strong>交付材料</strong>
+        <strong>{{ t('track.deliverables') }}</strong>
         <div style="margin-top:0.4rem;white-space:pre-wrap;">{{ order.deliverable_links }}</div>
       </div>
       {% endif %}
@@ -59,21 +59,21 @@
     <div>
       {% if active_quote %}
       <div class="quote-box" style="margin-bottom:1rem;">
-        <div style="color:var(--muted);font-size:0.9rem;">服务方案报价（{{ active_quote.currency }}）</div>
+        <div style="color:var(--muted);font-size:0.9rem;">{{ t('track.quote_title', currency=active_quote.currency) }}</div>
         <div class="quote-total">{{ '%.2f'|format(active_quote.total) }}</div>
-        <div class="kv"><div class="k">货物/样品成本预估</div><div class="v">{{ '%.2f'|format(active_quote.product_price) }}</div></div>
-        <div class="kv"><div class="k">物流预估</div><div class="v">{{ '%.2f'|format(active_quote.shipping_fee) }}</div></div>
-        <div class="kv"><div class="k">服务费</div><div class="v">{{ '%.2f'|format(active_quote.service_fee) }}</div></div>
-        <div class="kv"><div class="k">差旅 / 拍摄 / 其他</div><div class="v">{{ '%.2f'|format(active_quote.other_fee) }}</div></div>
-        {% if active_quote.estimated_days %}<div class="kv"><div class="k">预计周期</div><div class="v">{{ active_quote.estimated_days }}</div></div>{% endif %}
-        {% if active_quote.details %}<div class="kv"><div class="k">方案说明</div><div class="v">{{ active_quote.details }}</div></div>{% endif %}
+        <div class="kv"><div class="k">{{ t('track.q_goods') }}</div><div class="v">{{ '%.2f'|format(active_quote.product_price) }}</div></div>
+        <div class="kv"><div class="k">{{ t('track.q_ship') }}</div><div class="v">{{ '%.2f'|format(active_quote.shipping_fee) }}</div></div>
+        <div class="kv"><div class="k">{{ t('track.q_service') }}</div><div class="v">{{ '%.2f'|format(active_quote.service_fee) }}</div></div>
+        <div class="kv"><div class="k">{{ t('track.q_other') }}</div><div class="v">{{ '%.2f'|format(active_quote.other_fee) }}</div></div>
+        {% if active_quote.estimated_days %}<div class="kv"><div class="k">{{ t('track.q_days') }}</div><div class="v">{{ active_quote.estimated_days }}</div></div>{% endif %}
+        {% if active_quote.details %}<div class="kv"><div class="k">{{ t('track.q_details') }}</div><div class="v">{{ active_quote.details }}</div></div>{% endif %}
       </div>
       {% else %}
-      <div class="alert alert-info">暂无正式报价，我们可能仍在沟通需求或评估方案。</div>
+      <div class="alert alert-info">{{ t('track.no_quote') }}</div>
       {% endif %}
 
       <div class="form-card">
-        <h3 style="margin-top:0;">进度记录</h3>
+        <h3 style="margin-top:0;">{{ t('track.timeline_title') }}</h3>
         <ul class="timeline">
           {% for log in order.status_logs %}
           <li>
@@ -82,7 +82,7 @@
             {% if log.note %}<div class="t-note">{{ log.note }}</div>{% endif %}
           </li>
           {% else %}
-          <li><div class="t-title">暂无记录</div></li>
+          <li><div class="t-title">{{ t('track.no_log') }}</div></li>
           {% endfor %}
         </ul>
       </div>

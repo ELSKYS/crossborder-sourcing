@@ -1,23 +1,23 @@
 {% extends "base.html" %}
-{% block title %}管理员登录 — {{ site_name }}{% endblock %}
+{% block title %}{{ t('admin.login_title') }} — {{ site_name }}{% endblock %}
 
 {% block content %}
 <div class="login-wrap">
   <form class="login-card" method="post" action="/admin/login">
-    <h1>管理后台</h1>
-    <p>登录后处理 B2B 采购考察需求、状态、报价与交付链接。</p>
+    <h1>{{ t('admin.login_title') }}</h1>
+    <p>{{ t('admin.login_lead') }}</p>
     {% if error %}
     <div class="alert alert-error">{{ error }}</div>
     {% endif %}
     <div class="form-group" style="margin-bottom:0.9rem;">
-      <label>用户名</label>
+      <label>{{ t('admin.username') }}</label>
       <input name="username" required autocomplete="username" />
     </div>
     <div class="form-group" style="margin-bottom:1.2rem;">
-      <label>密码</label>
+      <label>{{ t('admin.password') }}</label>
       <input name="password" type="password" required autocomplete="current-password" />
     </div>
-    <button class="btn btn-primary btn-block" type="submit">登录</button>
+    <button class="btn btn-primary btn-block" type="submit">{{ t('admin.login_btn') }}</button>
   </form>
 </div>
 {% endblock %}
