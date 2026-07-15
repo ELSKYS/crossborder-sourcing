@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}{{ site_name }} — {{ site_tagline }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">跨境购物 · 找货 · 报价</div>
+      <h1>提交你的购物需求<br />我们帮你找货并报价</h1>
+      <p class="lead">
+        想买海外商品、特殊规格、或只知道链接/品牌却找不到靠谱渠道？
+        把需求告诉我们，专业团队负责寻源比价，给你透明报价后再决定是否下单。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/submit">立即提交需求</a>
+        <a class="btn btn-ghost" href="/track">查询订单进度</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>四步完成跨境采购</h3>
+      <ol class="step-list">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            <strong>提交需求</strong>
+            <span>商品名称、链接、数量、预算、收货地</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            <strong>专业找货</strong>
+            <span>多渠道寻源，核对规格与真伪信息</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>
+            <strong>透明报价</strong>
+            <span>商品价 + 运费 + 服务费明细可查</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <div>
+            <strong>确认下单</strong>
+            <span>你确认后再采购发货，全程可跟踪</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title">我们能帮你做什么</h2>
+    <p class="section-sub">适合个人代购、小批量采购、品牌补货、特殊规格寻源</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon-dot">①</div>
+        <h3>按需求找货</h3>
+        <p>你只需提供商品名称、链接、型号或图片描述，我们负责寻找可采购渠道与库存。</p>
+      </div>
+      <div class="card">
+        <div class="icon-dot">②</div>
+        <h3>多地区采购</h3>
+        <p>支持美日韩欧等常见跨境货源，按你的收货国家计算运费与时效。</p>
+      </div>
+      <div class="card">
+        <div class="icon-dot">③</div>
+        <h3>报价再决定</h3>
+        <p>先报价、后确认。费用分项清晰，避免「先付款再谈价」的不确定性。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>有想买的东西？先提交需求</h2>
+        <p>通常会在工作日内反馈是否可采购与初步报价。</p>
+      </div>
+      <a class="btn btn-primary" href="/submit">免费提交需求</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

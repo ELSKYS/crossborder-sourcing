@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}服务流程 — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="container page-header">
+  <h1>服务流程</h1>
+  <p>从提交需求到收货，每一步都可追踪。</p>
+</div>
+<div class="container" style="padding-bottom:3rem;">
+  <div class="grid-3">
+    <div class="card">
+      <div class="icon-dot">1</div>
+      <h3>提交需求</h3>
+      <p>填写商品信息、数量、预算与收货地。提交后获得订单号。</p>
+    </div>
+    <div class="card">
+      <div class="icon-dot">2</div>
+      <h3>审核与找货</h3>
+      <p>团队确认需求可行性，在可靠渠道寻源并核对规格。</p>
+    </div>
+    <div class="card">
+      <div class="icon-dot">3</div>
+      <h3>出具报价</h3>
+      <p>商品价、运费、服务费分项展示。你可在「查询进度」中查看。</p>
+    </div>
+    <div class="card">
+      <div class="icon-dot">4</div>
+      <h3>确认采购</h3>
+      <p>你确认报价后，我们下单采购，并更新订单状态。</p>
+    </div>
+    <div class="card">
+      <div class="icon-dot">5</div>
+      <h3>发货物流</h3>
+      <p>根据目的地选择物流方式，状态更新为已发货。</p>
+    </div>
+    <div class="card">
+      <div class="icon-dot">6</div>
+      <h3>完成签收</h3>
+      <p>签收后订单完成。如有问题可联系客服处理售后。</p>
+    </div>
+  </div>
+  <div class="cta-band" style="margin-top:2rem;">
+    <div>
+      <h2>准备好了？</h2>
+      <p>现在就可以提交第一条需求。</p>
+    </div>
+    <a class="btn btn-primary" href="/submit">提交需求</a>
+  </div>
+</div>
+{% endblock %}

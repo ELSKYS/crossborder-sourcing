@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}提交成功 — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 2rem 0 3rem;">
+  <div class="form-card success-box">
+    <div class="eyebrow" style="margin:0 auto 1rem;">提交成功</div>
+    <h1 style="margin:0 0 0.5rem;">需求已收到</h1>
+    <p style="color:var(--muted);margin:0;">请保存订单号，稍后可用「订单号 + 手机号」查询进度与报价。</p>
+    <div class="order-no">{{ order.order_no }}</div>
+    <p style="margin:0 0 1.5rem;color:var(--muted);">
+      商品：{{ order.product_name }} · 数量 {{ order.quantity }}
+    </p>
+    <div class="hero-actions" style="justify-content:center;">
+      <a class="btn btn-primary" href="/track">去查询进度</a>
+      <a class="btn btn-ghost" href="/submit">再提交一条</a>
+      <a class="btn btn-ghost" href="/">返回首页</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

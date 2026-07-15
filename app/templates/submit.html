@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}提交需求 — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="container page-header">
+  <h1>提交购物需求</h1>
+  <p>填写越详细，找货与报价越快。提交后会生成订单号，可随时查询进度。</p>
+</div>
+
+<div class="container">
+  <form class="form-card" method="post" action="/submit">
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <h3 style="margin-top:0">联系信息</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>姓名 <span class="req">*</span></label>
+        <input name="customer_name" required maxlength="100" value="{{ form.customer_name or '' }}" placeholder="怎么称呼您" />
+      </div>
+      <div class="form-group">
+        <label>手机号 <span class="req">*</span></label>
+        <input name="customer_phone" required maxlength="40" value="{{ form.customer_phone or '' }}" placeholder="用于查询订单" />
+      </div>
+      <div class="form-group">
+        <label>邮箱</label>
+        <input name="customer_email" type="email" maxlength="200" value="{{ form.customer_email or '' }}" />
+      </div>
+      <div class="form-group">
+        <label>微信</label>
+        <input name="customer_wechat" maxlength="100" value="{{ form.customer_wechat or '' }}" />
+      </div>
+      <div class="form-group">
+        <label>WhatsApp</label>
+        <input name="customer_whatsapp" maxlength="40" value="{{ form.customer_whatsapp or '' }}" />
+      </div>
+    </div>
+
+    <h3 style="margin-top:1.5rem">商品需求</h3>
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>商品名称 <span class="req">*</span></label>
+        <input name="product_name" required maxlength="300" value="{{ form.product_name or '' }}" placeholder="例如：Nike Dunk Low / 某品牌面霜 50ml" />
+      </div>
+      <div class="form-group full">
+        <label>商品链接</label>
+        <input name="product_link" maxlength="1000" value="{{ form.product_link or '' }}" placeholder="Amazon / 官网 / 其他页面链接" />
+      </div>
+      <div class="form-group">
+        <label>品牌</label>
+        <input name="product_brand" maxlength="200" value="{{ form.product_brand or '' }}" />
+      </div>
+      <div class="form-group">
+        <label>数量 <span class="req">*</span></label>
+        <input name="quantity" type="number" min="1" max="99999" value="{{ form.quantity or 1 }}" required />
+      </div>
+      <div class="form-group full">
+        <label>规格 / 型号 / 颜色尺码</label>
+        <textarea name="product_specs" placeholder="例如：尺码 US 9，颜色黑白，版本 2024">{{ form.product_specs or '' }}</textarea>
+      </div>
+      <div class="form-group">
+        <label>预算（可选）</label>
+        <input name="budget" maxlength="100" value="{{ form.budget or '' }}" placeholder="例如：500 以内" />
+      </div>
+      <div class="form-group">
+        <label>货币</label>
+        <select name="currency">
+          {% set cur = form.currency or 'CNY' %}
+          <option value="CNY" {% if cur == 'CNY' %}selected{% endif %}>CNY 人民币</option>
+          <option value="USD" {% if cur == 'USD' %}selected{% endif %}>USD 美元</option>
+          <option value="EUR" {% if cur == 'EUR' %}selected{% endif %}>EUR 欧元</option>
+          <option value="JPY" {% if cur == 'JPY' %}selected{% endif %}>JPY 日元</option>
+          <option value="HKD" {% if cur == 'HKD' %}selected{% endif %}>HKD 港币</option>
+        </select>
+      </div>
+    </div>
+
+    <h3 style="margin-top:1.5rem">收货信息</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>收货国家/地区</label>
+        <input name="destination_country" maxlength="100" value="{{ form.destination_country or '中国' }}" />
+      </div>
+      <div class="form-group">
+        <label>城市</label>
+        <input name="destination_city" maxlength="100" value="{{ form.destination_city or '' }}" />
+      </div>
+      <div class="form-group full">
+        <label>详细地址（可选，确认后可再补）</label>
+        <textarea name="shipping_address">{{ form.shipping_address or '' }}</textarea>
+      </div>
+      <div class="form-group full">
+        <label>备注</label>
+        <textarea name="notes" placeholder="紧急程度、替代方案、包装要求等">{{ form.notes or '' }}</textarea>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">提交需求</button>
+      <span class="hint">提交即表示同意我们通过电话/微信与您联系报价。</span>
+    </div>
+  </form>
+</div>
+{% endblock %}
